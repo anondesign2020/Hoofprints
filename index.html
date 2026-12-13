@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f4eb" />
+    <meta name="description" content="Dein ruhiger Ort für Pferde, Freundschaft und kleine Abenteuer." />
+    <title>Hoofprints — Dein Pferdehof</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%2352674d'/%3E%3Ctext x='10' y='24' fill='white' font-family='Georgia' font-style='italic' font-weight='bold' font-size='24'%3Eh%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <section class="auth-screen" id="auth-screen" aria-labelledby="auth-title">
+      <div class="auth-card">
+        <a class="brand auth-brand" href="#" aria-label="Hoofprints"><span class="brand-mark">h</span><span>hoofprints<span class="brand-period">.</span></span></a>
+        <div class="auth-decoration" aria-hidden="true">♘</div>
+        <p class="eyebrow">DEIN KLEINES PARADIES WARTET</p>
+        <h1 id="auth-title">Willkommen<br /><span>zurück.</span></h1>
+        <p class="auth-intro">Melde dich an und entdecke, was es Neues auf deinem Hof gibt.</p>
+        <div class="auth-modes" role="tablist" aria-label="Anmeldeart">
+          <button type="button" class="auth-mode active" id="login-mode" role="tab" aria-selected="true">Anmelden</button>
+          <button type="button" class="auth-mode" id="signup-mode" role="tab" aria-selected="false">Konto erstellen</button>
+        </div>
+        <form id="auth-form">
+          <label class="auth-field" id="name-field" hidden>
+            <span>Dein Vorname</span>
+            <input id="auth-name" name="name" autocomplete="given-name" placeholder="Wie dürfen wir dich nennen?" />
+          </label>
+          <label class="auth-field">
+            <span>E-Mail-Adresse</span>
+            <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="du@beispiel.de" required />
+          </label>
+          <label class="auth-field">
+            <span>Passwort</span>
+            <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="6" placeholder="Mindestens 6 Zeichen" required />
+          </label>
+          <button type="button" class="password-reset" id="password-reset">Passwort vergessen?</button>
+          <p class="auth-error" id="auth-error" role="alert" hidden></p>
+          <button type="submit" class="primary-button auth-submit" id="auth-submit">Einloggen <span>→</span></button>
+        </form>
+        <div class="auth-divider"><span>oder</span></div>
+        <button type="button" class="google-button" id="google-signin"><span class="google-g">G</span> Mit Google fortfahren</button>
+        <button type="button" class="guest-button" id="guest-mode">Erst einmal als Gast ansehen</button>
+        <p class="auth-fineprint">Mit einem Konto bleibt dein Hof auf all deinen Geräten erhalten.</p>
+      </div>
+    </section>
+
+    <main class="app-shell" id="app-shell" hidden>
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Hoofprints Startseite"><span class="brand-mark">h</span><span>hoofprints<span class="brand-period">.</span></span></a>
+        <div class="topbar-right">
+          <div class="currency"><span class="coin">✦</span><span id="coins">1.280</span></div>
+          <button class="avatar-button" id="signout-button" aria-label="Abmelden" title="Abmelden">M</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-home" aria-labelledby="welcome-title">
+        <div class="welcome-row">
+          <div><p class="eyebrow" id="date-label">MONTAG, 18. MÄRZ</p><h1 id="welcome-title">Guten Morgen,<br /><span id="player-name">Mila.</span> <span class="wave">☀</span></h1></div>
+          <button class="icon-button notification-button" aria-label="Benachrichtigungen"><span>♧</span><i></i></button>
+        </div>
+
+        <article class="horse-card">
+          <div class="horse-card-head"><span class="pill"><span class="online-dot"></span> DEIN PFERD</span><button class="more-button" aria-label="Mehr Optionen">···</button></div>
+          <div class="horse-art" aria-label="Illustration von einem braunen Pferd auf einer grünen Weide" role="img">
+            <div class="sun-disc"></div><span class="cloud cloud-one"></span><span class="cloud cloud-two"></span>
+            <span class="hill hill-back"></span><span class="hill hill-front"></span><span class="flower flower-one">✿</span><span class="flower flower-two">✿</span>
+            <svg class="horse-illustration" viewBox="0 0 360 245" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <ellipse cx="176" cy="225" rx="96" ry="12" fill="#637B49" opacity=".18"/>
+              <path d="M91 102c-12-9-24-20-26-35 15 10 27 19 36 29" fill="#6B392C"/>
+              <path d="M107 108c-9 23-10 45-6 69l7 35c1 6 8 9 13 5 3-2 4-5 3-9l-3-31 13-38 27 4 14 67c1 6 7 9 12 6 4-2 5-6 4-10l-7-72 26-9 20 31 1 43c0 6 5 10 11 8 4-1 6-5 6-9l2-48-19-45 12-15 18-3-4-17-35-9-29-8-47 4-36 18Z" fill="#9C5C40"/>
+              <path d="m223 99 30-28 9-30c1-5 8-7 12-3l11 11 20 6c5 2 7 8 3 12l-13 12-4 22-24 13-21-9-23 13Z" fill="#9C5C40"/>
+              <path d="m257 45 4-21c1-5 7-7 10-3l11 14-2 15" fill="#9C5C40"/>
+              <path d="m275 48 10-20c2-4 8-4 11 0l6 17-11 13" fill="#9C5C40"/>
+              <path d="M258 39c7-5 14-4 20 2l-5 11-14-2" fill="#52342D"/>
+              <path d="M286 46c6-3 11-1 15 3l-9 8-9-2" fill="#52342D"/>
+              <path d="M264 57c5-5 11-7 18-6l-7 9-10 2" fill="#F2DFB9"/>
+              <path d="M302 71c15 7 21 18 18 30-5-7-10-11-18-14" stroke="#57342B" stroke-width="8" stroke-linecap="round"/>
+              <path d="M122 106c7 12 17 20 30 25 14 5 28 1 36-8l-8-21-39-5-19 9Z" fill="#F2DFB9"/>
+              <path d="M111 169c8 2 15 2 22-1m31 1c8 2 15 1 22-2m33-13c7 0 12-2 17-5m-139-40 11 5" stroke="#663B2F" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="286" cy="61" r="2.5" fill="#352720"/>
+              <path d="M276 74c4 2 8 2 12 0" stroke="#613E35" stroke-width="2" stroke-linecap="round"/>
+              <path d="M91 103c-8 8-11 20-7 31" stroke="#56352C" stroke-width="4" stroke-linecap="round"/>
+              <path d="m110 209-1 6m39-11 2 8m44-2 1 7m31-30 3 7" stroke="#49312A" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <div class="horse-name"><span class="horse-name-script" id="horse-name-art">Toffee</span><span>Dein sanfter Wirbelwind</span></div>
+          </div>
+          <div class="horse-card-foot">
+            <div class="mood-wrap"><span class="mood-face" id="mood-face">☺</span><div><span class="micro-label">STIMMUNG</span><strong id="mood-text">Entspannt</strong></div></div>
+            <div class="bond-wrap">            <div class="bond-caption"><span class="micro-label">EURE BINDUNG</span><strong id="bond-value">68%</strong></div><div class="progress-track"><span id="bond-progress" style="width:68%"></span></div></div>
+          </div>
+        </article>
+
+        <div class="section-title"><div><p class="eyebrow">KLEINE LIEBE, GROSSE WIRKUNG</p><h2>Toffees Wohlfühlzeit</h2></div><span class="daily-count" id="daily-count">0 / 3</span></div>
+        <div class="care-grid">
+          <button class="care-card" data-care="Füttern" data-icon="♡"><span class="care-icon feed">♧</span><span class="care-name">Füttern</span><span class="care-note" id="feed-status">Knuspriges Heu</span></button>
+          <button class="care-card" data-care="Putzen" data-icon="✧"><span class="care-icon brush">✧</span><span class="care-name">Putzen</span><span class="care-note" id="brush-status">Fell verwöhnen</span></button>
+          <button class="care-card" data-care="Spielen" data-icon="♡"><span class="care-icon play">♡</span><span class="care-name">Spielen</span><span class="care-note" id="play-status">Zeit zusammen</span></button>
+        </div>
+        <button class="ride-banner" id="ride-button"><span class="ride-icon">↗</span><span><strong>Raus ins Grüne?</strong><small>Ein kleiner Ausritt tut euch gut.</small></span><span class="ride-arrow">→</span></button>
+
+        <div class="section-title upcoming-title"><div><p class="eyebrow">HEUTE AUF DEM HOF</p><h2>Dein Tag, ganz in Ruhe</h2></div></div>
+        <div class="agenda-card"><div class="agenda-icon">♧</div><div class="agenda-copy"><strong>Wiesenblumen-Turnier</strong><span>Springen · beginnt in 2 Std.</span></div><span class="agenda-tag">HEUTE</span></div>
+        <div class="agenda-card"><div class="agenda-icon lavender">✿</div><div class="agenda-copy"><strong>Dein Hof wächst weiter</strong><span>Noch 120 Hufis bis zur nächsten Box</span></div><span class="agenda-chevron">›</span></div>
+
+        <section class="pasture-promo"><div><span class="eyebrow">DEIN KLEINES PARADIES</span><h2>Ein Hof zum<br />Durchatmen.</h2><p>Alles wächst in deinem Tempo.</p><button class="text-button" data-nav="farm">Hof ansehen <span>→</span></button></div><div class="promo-doodle">✿<span>♧</span></div></section>
+      </section>
+
+      <section class="view" id="view-horses" aria-labelledby="horses-title">
+        <p class="eyebrow">DEINE PFERDEFAMILIE</p><h1 class="page-title" id="horses-title">Zusammen <span>wachsen.</span></h1>
+        <div class="profile-cover"><div class="profile-art-mini">✧</div><div><span class="pill">STUTE · 6 JAHRE</span><h2 id="profile-horse-name">Toffee</h2><p>Haflinger · Fuchs mit hellem Behang</p></div></div>
+        <div class="stat-card"><div class="section-title compact"><h2>Das macht sie aus</h2><span class="tiny-caption">LEVEL 8</span></div>
+          <div class="stat-row"><span>Tempo</span><div class="stat-track"><i style="width:72%"></i></div><b>72</b></div>
+          <div class="stat-row"><span>Ausdauer</span><div class="stat-track"><i style="width:84%"></i></div><b>84</b></div>
+          <div class="stat-row"><span>Sprung</span><div class="stat-track"><i style="width:67%"></i></div><b>67</b></div>
+          <div class="stat-row"><span>Dressur</span><div class="stat-track"><i style="width:58%"></i></div><b>58</b></div>
+        </div>
+        <div class="personality-card"><span class="personality-icon">☼</span><div><strong>Ein echtes Sonnenscheinchen</strong><p>Neugierig, menschenbezogen und bei neuen Hindernissen erst mal vorsichtig.</p></div></div>
+        <div class="section-title"><div><p class="eyebrow">KLEINE UND GROSSE MOMENTE</p><h2>Ihre Geschichte</h2></div></div>
+        <div class="achievement-row"><span class="achievement-medal">✿</span><div><strong>Erstes gemeinsames Turnier</strong><span>Wiesenblumen-Cup · 2. Platz</span></div><span class="achievement-date">VOR 2 TAGEN</span></div>
+        <div class="achievement-row"><span class="achievement-medal gold">✦</span><div><strong>Ein Herz und eine Seele</strong><span>Bindung auf 60% gesteigert</span></div><span class="achievement-date">VOR 5 TAGEN</span></div>
+        <button class="primary-button wide" id="train-button">Mit Toffee trainieren <span>→</span></button>
+      </section>
+
+      <section class="view" id="view-farm" aria-labelledby="farm-title">
+        <p class="eyebrow">DEIN ZUHAUSE AUF DEM LAND</p><h1 class="page-title" id="farm-title">Willkommen <span>daheim.</span></h1>
+        <div class="farm-scene"><div class="farm-sun">☼</div><span class="farm-cloud"></span><div class="farm-barn"><div class="barn-roof"></div><div class="barn-body"><div class="barn-door"></div></div><div class="barn-window"></div></div><div class="farm-tree">♧</div><div class="farm-grass"></div><span class="farm-flower">✿</span></div>
+        <div class="farm-level"><div><span class="eyebrow">DEIN HOF</span><h2>Wiesenwinkel <span>· Stufe 2</span></h2></div><div class="level-seal">II</div><div class="level-progress"><span style="width:64%"></span></div><p>Noch 120 Hufis bis zur nächsten Hofstufe</p></div>
+        <div class="section-title"><div><p class="eyebrow">DEIN ZUHAUSE WÄCHST</p><h2>Hof &amp; Ausstattung</h2></div></div>
+        <div class="building-list">
+          <div class="building-row"><span class="building-emoji">🏠</span><div><strong>Gemütlicher Stall</strong><span>2 von 3 Boxen belegt</span></div><span class="building-status done">BEREIT</span></div>
+          <div class="building-row"><span class="building-emoji">🌿</span><div><strong>Große Sommerweide</strong><span>Platz für 4 Pferde</span></div><span class="building-status done">BEREIT</span></div>
+          <div class="building-row locked"><span class="building-emoji">🏇</span><div><strong>Reitplatz</strong><span>Wird auf Hofstufe 3 frei</span></div><span class="lock">⌑</span></div>
+          <div class="building-row locked"><span class="building-emoji">✿</span><div><strong>Blumen-Zuchtstall</strong><span>Wird auf Hofstufe 5 frei</span></div><span class="lock">⌑</span></div>
+        </div>
+        <button class="secondary-button wide" id="upgrade-button">Hof-Ausbau ansehen <span>→</span></button>
+      </section>
+
+      <section class="view" id="view-care" aria-labelledby="care-title">
+        <p class="eyebrow">GUTES GEFÜHL FÄNGT KLEIN AN</p><h1 class="page-title" id="care-title">Zeit für <span>euch.</span></h1>
+        <div class="care-hero"><div class="care-horse">♡</div><strong>Wie geht's Toffee heute?</strong><span>Ein paar liebevolle Minuten reichen völlig.</span><div class="health-pill"><i></i> Gesund &amp; munter</div></div>
+        <div class="section-title"><div><p class="eyebrow">EURE KLEINEN RITUALE</p><h2>Was tut euch gut?</h2></div></div>
+        <div class="care-list">
+          <button class="care-list-item" data-care="Füttern"><span class="list-icon feed">♧</span><span><strong>Eine kleine Mahlzeit</strong><small>Heu &amp; frisches Wasser</small></span><span class="task-check" data-check="Füttern">+</span></button>
+          <button class="care-list-item" data-care="Putzen"><span class="list-icon brush">✧</span><span><strong>Fell bürsten</strong><small>Sanfte Striche, glänzendes Fell</small></span><span class="task-check" data-check="Putzen">+</span></button>
+          <button class="care-list-item" data-care="Hufe"><span class="list-icon hoof">⌁</span><span><strong>Hufe auskratzen</strong><small>Einmal rundum nachsehen</small></span><span class="task-check" data-check="Hufe">+</span></button>
+          <button class="care-list-item" data-care="Spielen"><span class="list-icon play">♡</span><span><strong>Ein bisschen spielen</strong><small>Lieblingsspiel oder Leckerli-Suche</small></span><span class="task-check" data-check="Spielen">+</span></button>
+          <button class="care-list-item" data-care="Ausritt"><span class="list-icon ride">↗</span><span><strong>Gemeinsam ausreiten</strong><small>Frische Luft und neue Wege</small></span><span class="task-check" data-check="Ausritt">+</span></button>
+        </div>
+        <div class="gentle-note">☼ <span><strong>Kein Stress.</strong> Toffee braucht keine endlosen Klicks. Dein Stallhelfer kümmert sich um den Rest.</span></div>
+      </section>
+
+      <section class="view" id="view-market" aria-labelledby="market-title">
+        <p class="eyebrow">KLEINE SCHÄTZE, GROSSE GESCHICHTEN</p><h1 class="page-title" id="market-title">Der <span>Markt.</span></h1>
+        <div class="market-tabs"><button class="market-tab active">Entdecken</button><button class="market-tab">Auktionen <span class="live-dot"></span></button><button class="market-tab">Wunschliste ♡</button></div>
+        <div class="market-search"><span>⌕</span><span>Pferde, Futter &amp; Zubehör suchen</span><span class="filter-icon">☷</span></div>
+        <div class="section-title"><div><p class="eyebrow">MIT LIEBE AUSGESUCHT</p><h2>Das könnte euch gefallen</h2></div><button class="see-all">Alle <span>→</span></button></div>
+        <div class="market-grid">
+          <article class="market-card"><div class="item-art item-horse">✧</div><button class="wishlist" aria-label="Zur Wunschliste hinzufügen">♡</button><div class="item-info"><span class="item-category">PFERD · STUTE</span><strong>Rosalie</strong><span>Araber · 4 Jahre</span><div class="item-price"><span>♥ 93</span><b>840 <small>✦</small></b></div></div></article>
+          <article class="market-card"><div class="item-art item-hay">♧</div><button class="wishlist" aria-label="Zur Wunschliste hinzufügen">♡</button><div class="item-info"><span class="item-category">FUTTER · BUNDLE</span><strong>Wiesenheu</strong><span>Ein ganzer Monatsvorrat</span><div class="item-price"><span>✿ beliebt</span><b>120 <small>✦</small></b></div></div></article>
+          <article class="market-card"><div class="item-art item-saddle">◡</div><button class="wishlist" aria-label="Zur Wunschliste hinzufügen">♡</button><div class="item-info"><span class="item-category">ZUBEHÖR · SATTEL</span><strong>Abendrot-Sattel</strong><span>Ein Hauch von Kupfer</span><div class="item-price"><span>✧ selten</span><b>360 <small>✦</small></b></div></div></article>
+          <article class="market-card"><div class="item-art item-pony">✦</div><button class="wishlist" aria-label="Zur Wunschliste hinzufügen">♡</button><div class="item-info"><span class="item-category">PFERD · WALLACH</span><strong>Keks</strong><span>Shetlandpony · 5 Jahre</span><div class="item-price"><span>♥ 98</span><b>620 <small>✦</small></b></div></div></article>
+        </div>
+        <div class="market-promise"><span>♡</span><div><strong>Fair bleibt fair.</strong><p>Bei uns gewinnt das Herz – nicht der Geldbeutel. Echte Vorteile lassen sich nicht kaufen.</p></div></div>
+      </section>
+
+      <nav class="bottom-nav" aria-label="Hauptnavigation">
+        <button class="nav-item active" data-nav="home"><span class="nav-icon">⌂</span><span>Start</span></button>
+        <button class="nav-item" data-nav="horses"><span class="nav-icon">♘</span><span>Pferde</span></button>
+        <button class="nav-item nav-care" data-nav="care"><span class="nav-icon">♡</span><span>Pflege</span></button>
+        <button class="nav-item" data-nav="market"><span class="nav-icon">♧</span><span>Markt</span></button>
+        <button class="nav-item" data-nav="farm"><span class="nav-icon">☰</span><span>Hof</span></button>
+      </nav>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
