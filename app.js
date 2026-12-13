@@ -9,14 +9,19 @@ import {
   updateProfile
 } from "firebase/auth";
 import { doc, onSnapshot, serverTimestamp, setDoc } from "firebase/firestore";
+import { breeds } from "./breeds.js";
 
 const STORAGE_KEY = "hoofprints-state-v1";
 const defaultState = {
   coins: 1280,
+  points: 0,
   bond: 68,
   care: [],
   mood: "Entspannt",
-  wishes: []
+  wishes: [],
+  tutorial: { completed: [] },
+  rider: { skin: "#f0c9a7", hair: "#55382b", outfit: "#657b61", hairStyle: "short" },
+  training: { xp: 0, sessions: 0, discipline: "Dressur", lastTrained: "" }
 };
 
 let state = loadState(STORAGE_KEY);
@@ -24,6 +29,8 @@ let activeUser = null;
 let guestMode = false;
 let unsubscribeGame = null;
 let authMode = "login";
+let draftRider = { ...defaultState.rider };
+let selectedDiscipline = "Dressur";
 const toast = document.querySelector("#toast");
 let toastTimer;
 const authScreen = document.querySelector("#auth-screen");
@@ -34,11 +41,38 @@ const passwordReset = document.querySelector("#password-reset");
 
 function loadState(key) {
   try {
-    return { ...defaultState, ...JSON.parse(localStorage.getItem(key) || "{}") };
+    return normalizeState(JSON.parse(localStorage.getItem(key) || "{}"));
   } catch {
-    return { ...defaultState };
+    return normalizeState({});
   }
 }
+
+function normalizeState(saved = {}) {
+  return {
+    ...defaultState,
+    ...saved,
+    care: Array.isArray(saved.care) ? saved.care : [],
+    wishes: Array.isArray(saved.wishes) ? saved.wishes : [],
+    tutorial: {
+      ...defaultState.tutorial,
+      ...saved.tutorial,
+      completed: Array.isArray(saved.tutorial?.completed) ? saved.tutorial.completed : []
+    },
+    rider: { ...defaultState.rider, ...saved.rider },
+    training: { ...defaultState.training, ...saved.training }
+  };
+}
+
+const tutorialSteps = [
+  { id: "care", title: "Lern Toffee kennen", description: "Schenke Toffee einen kleinen Pflegemoment.", action: "Zur Pflege", view: "care" },
+  { id: "horses", title: "Entdecke Toffees Profil", description: "Sieh dir ihre Werte, Persönlichkeit und Geschichte an.", action: "Pferde ansehen", view: "horses" },
+  { id: "training", title: "Übt gemeinsam", description: "Wähle eine Disziplin und starte eine sanfte Trainingseinheit.", action: "Training ansehen", view: "training" },
+  { id: "farm", title: "Lern deinen Hof kennen", description: "Wirf einen Blick auf Stall, Weide und Ausbau.", action: "Zum Hof", view: "farm" },
+  { id: "market", title: "Stöbere auf dem Markt", description: "Entdecke Pferde, Futter und schönes Zubehör.", action: "Zum Markt", view: "market" },
+  { id: "rider", title: "Gestalte deinen Reiter", description: "Wähle Hautton, Haarfarbe und Reitjacke.", action: "Reiter gestalten", view: "rider" }
+];
+
+const trainingDay = () => new Date().toISOString().slice(0, 10);
 
 document.querySelector("#date-label").textContent = new Intl.DateTimeFormat("de-DE", {
   weekday: "long",
@@ -69,8 +103,9 @@ function announce(message) {
 function updateScreen() {
   const displayName = activeUser?.displayName || activeUser?.email?.split("@")[0] || "Mila";
   document.querySelector("#player-name").textContent = `${displayName}.`;
-  document.querySelector("#signout-button").textContent = displayName.slice(0, 1).toLocaleUpperCase("de-DE");
+  document.querySelector("#player-customize-button").textContent = displayName.slice(0, 1).toLocaleUpperCase("de-DE");
   document.querySelector("#coins").textContent = state.coins.toLocaleString("de-DE");
+  document.querySelector("#points").textContent = state.points.toLocaleString("de-DE");
   document.querySelector("#bond-value").textContent = `${state.bond}%`;
   document.querySelector("#bond-progress").style.width = `${state.bond}%`;
   document.querySelector("#daily-count").textContent = `${Math.min(state.care.length, 3)} / 3`;
@@ -94,6 +129,9 @@ function updateScreen() {
     button.classList.toggle("saved", saved);
     button.textContent = saved ? "♥" : "♡";
   });
+  updateRiderPreview();
+  renderTutorial();
+  renderTrainingState();
 }
 
 function completeCare(action) {
@@ -106,6 +144,7 @@ function completeCare(action) {
   state.mood = state.bond > 75 ? "Glücklich" : "Entspannt";
   save();
   updateScreen();
+  completeTutorialStep("care");
   const messages = {
     Füttern: "Toffee knabbert zufrieden am frischen Heu ♡",
     Putzen: "Toffees Fell glänzt – sie genießt eure Zeit ♡",
@@ -119,21 +158,206 @@ function completeCare(action) {
 function navigate(destination) {
   document.querySelectorAll(".view").forEach((view) => view.classList.remove("active"));
   document.querySelector(`#view-${destination}`)?.classList.add("active");
-  document.querySelectorAll(".nav-item").forEach((item) => item.classList.toggle("active", item.dataset.nav === destination));
+  const activeDestination = destination === "breeds" ? "horses" : destination === "rider" ? "home" : destination;
+  document.querySelectorAll(".nav-item").forEach((item) => item.classList.toggle("active", item.dataset.nav === activeDestination));
+  if (["horses", "farm", "market"].includes(destination)) completeTutorialStep(destination);
+  if (destination === "rider") {
+    draftRider = { ...state.rider };
+    updateRiderPreview();
+  }
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+let activeBreedFilter = "Alle";
+
+function completeTutorialStep(stepId) {
+  if (!tutorialSteps.some((step) => step.id === stepId) || state.tutorial.completed.includes(stepId)) return;
+  state.tutorial.completed.push(stepId);
+  state.points += 20;
+  save();
+  updateScreen();
+  announce(`Tutorial-Schritt geschafft: +20 Hufpunkte ✦`);
+}
+
+function renderTutorial() {
+  const completeCount = tutorialSteps.filter((step) => state.tutorial.completed.includes(step.id)).length;
+  const nextStep = tutorialSteps.find((step) => !state.tutorial.completed.includes(step.id));
+  const card = document.querySelector("#tutorial-card");
+  document.querySelector("#tutorial-progress-bar").style.width = `${(completeCount / tutorialSteps.length) * 100}%`;
+  document.querySelector("#tutorial-count").textContent = nextStep
+    ? `Schritt ${completeCount + 1} von ${tutorialSteps.length} · ${completeCount} erledigt`
+    : `${tutorialSteps.length} von ${tutorialSteps.length} erledigt`;
+  document.querySelector("#tutorial-checklist").innerHTML = tutorialSteps.map((step, index) => `
+    <span class="tutorial-step ${state.tutorial.completed.includes(step.id) ? "done" : ""}">
+      <i>${state.tutorial.completed.includes(step.id) ? "✓" : index + 1}</i>${step.title}
+    </span>
+  `).join("");
+  if (nextStep) {
+    document.querySelector("#tutorial-title").textContent = nextStep.title;
+    document.querySelector("#tutorial-description").textContent = nextStep.description;
+    document.querySelector("#tutorial-reward").textContent = "+20 Pkt.";
+    document.querySelector("#tutorial-next").hidden = false;
+    document.querySelector("#tutorial-next").innerHTML = `${nextStep.action} <span>→</span>`;
+    document.querySelector("#tutorial-next").dataset.view = nextStep.view;
+  } else {
+    document.querySelector("#tutorial-title").textContent = "Dein Hofabenteuer kann beginnen!";
+    document.querySelector("#tutorial-description").textContent = "Du hast alle Startfunktionen entdeckt und 120 Hufpunkte gesammelt. Spiel einfach in deinem Tempo weiter.";
+    document.querySelector("#tutorial-reward").textContent = "FERTIG";
+    document.querySelector("#tutorial-next").hidden = true;
+  }
+  card.classList.toggle("tutorial-complete", !nextStep);
+}
+
+function updateRiderPreview() {
+  const portrait = document.querySelector("#rider-portrait");
+  if (!portrait) return;
+  portrait.style.setProperty("--skin", draftRider.skin);
+  portrait.style.setProperty("--hair", draftRider.hair);
+  portrait.style.setProperty("--outfit", draftRider.outfit);
+  portrait.dataset.hairstyle = draftRider.hairStyle;
+  const displayName = activeUser?.displayName || activeUser?.email?.split("@")[0] || "Mila";
+  document.querySelector("#rider-preview-name").textContent = displayName;
+  document.querySelectorAll("[data-rider-field]").forEach((button) => {
+    button.classList.toggle("selected", button.dataset.value === draftRider[button.dataset.riderField]);
+  });
+  document.querySelectorAll("[data-hair-style]").forEach((button) => {
+    button.classList.toggle("selected", button.dataset.hairStyle === draftRider.hairStyle);
+  });
+}
+
+function renderTrainingState() {
+  const xp = state.training.xp;
+  document.querySelector("#training-xp").textContent = `${xp} XP`;
+  document.querySelector("#training-progress").style.width = `${xp % 100}%`;
+  document.querySelector("#training-message").textContent = xp >= 100
+    ? "Toffee hat heute etwas Neues gelernt."
+    : "Ein kleiner Schritt zählt schon.";
+  const resting = state.training.lastTrained === trainingDay();
+  document.querySelector("#start-training").disabled = resting;
+  document.querySelector("#rest-note").textContent = resting
+    ? "☼ Toffee hat heute trainiert. Jetzt ist Zeit zum Ausruhen."
+    : "☼ Ruhetage gehören zum Training – heute reicht eine kurze Einheit.";
+  document.querySelectorAll("[data-discipline]").forEach((button) => {
+    button.classList.toggle("active", button.dataset.discipline === selectedDiscipline);
+  });
+}
+
+function breedPattern(breed) {
+  if (breed.pattern === "dots") {
+    return `<g fill="#f3e8d4" opacity=".8"><circle cx="293" cy="145" r="7"/><circle cx="315" cy="158" r="5"/><circle cx="340" cy="147" r="6"/><circle cx="288" cy="173" r="4"/></g>`;
+  }
+  if (breed.pattern === "patch") {
+    return `<path d="M288 126c15-10 34-7 45 4l-7 20c-11 5-24 4-36-2Z" fill="#f5eee1" opacity=".9"/>`;
+  }
+  if (breed.stripe) {
+    return `<path d="M170 58c7 18 7 36 2 52" fill="none" stroke="#382c25" stroke-width="4" opacity=".8"/>`;
+  }
+  return "";
+}
+
+function renderBreedGrid() {
+  const query = document.querySelector("#breed-search").value.trim().toLocaleLowerCase("de-DE");
+  const visibleBreeds = breeds.filter((breed) => {
+    const matchesType = activeBreedFilter === "Alle"
+      || (activeBreedFilter === "Weitere" && !["Warmblut", "Kaltblut", "Pony"].includes(breed.type))
+      || breed.type === activeBreedFilter;
+    const matchesQuery = !query || `${breed.name} ${breed.type} ${breed.origin}`.toLocaleLowerCase("de-DE").includes(query);
+    return matchesType && matchesQuery;
+  });
+
+  document.querySelector("#breed-grid").innerHTML = visibleBreeds.length
+    ? visibleBreeds.map((breed) => `
+      <button type="button" class="breed-card ${breed.discovered ? "discovered" : ""}" data-breed="${breed.id}">
+        ${breed.photos?.length
+          ? `<span class="breed-art breed-art-photos">${breed.photos.map((photo) => `
+              <span class="breed-photo-option">
+                <img src="${photo.src}" alt="${photo.alt}" loading="lazy" />
+                <small>${photo.label}</small>
+              </span>
+            `).join("")}</span>`
+          : `<span class="breed-art ${breed.pattern ? `pattern-${breed.pattern}` : ""}" style="--coat:${breed.coat};--mane:${breed.mane}">
+              <svg viewBox="0 0 520 330" aria-hidden="true"><use href="#horse-base"></use>${breedPattern(breed)}</svg>
+              ${breed.feathering ? '<i class="breed-feathers" aria-hidden="true"></i>' : ""}
+            </span>`}
+        <span class="breed-card-copy"><strong>${breed.name}</strong><small>${breed.type} · ${breed.origin}</small></span>
+        <span class="breed-status">${breed.discovered ? "ENTDECKT" : "?"}</span>
+      </button>
+    `).join("")
+    : '<p class="breed-empty">Keine passende Rasse gefunden. Versuch einen anderen Suchbegriff.</p>';
 }
 
 document.querySelectorAll("[data-nav]").forEach((button) => {
   button.addEventListener("click", () => navigate(button.dataset.nav));
 });
 
+document.querySelector("#tutorial-next").addEventListener("click", (event) => {
+  navigate(event.currentTarget.dataset.view);
+});
+document.querySelector("#player-customize-button").addEventListener("click", () => navigate("rider"));
+
+document.querySelectorAll("[data-rider-field]").forEach((button) => {
+  button.addEventListener("click", () => {
+    draftRider[button.dataset.riderField] = button.dataset.value;
+    updateRiderPreview();
+  });
+});
+document.querySelectorAll("[data-hair-style]").forEach((button) => {
+  button.addEventListener("click", () => {
+    draftRider.hairStyle = button.dataset.hairStyle;
+    updateRiderPreview();
+  });
+});
+document.querySelector("#save-rider").addEventListener("click", () => {
+  state.rider = { ...draftRider };
+  save();
+  if (state.tutorial.completed.includes("rider")) announce("Dein Reiter-Look wurde gespeichert.");
+  completeTutorialStep("rider");
+  updateScreen();
+});
+
+document.querySelectorAll("[data-discipline]").forEach((button) => {
+  button.addEventListener("click", () => {
+    selectedDiscipline = button.dataset.discipline;
+    renderTrainingState();
+  });
+});
+document.querySelector("#start-training").addEventListener("click", () => {
+  if (state.training.lastTrained === trainingDay()) {
+    announce("Toffee darf sich heute ausruhen.");
+    return;
+  }
+  state.training.discipline = selectedDiscipline;
+  state.training.lastTrained = trainingDay();
+  state.training.sessions += 1;
+  state.training.xp += 15;
+  state.points += 5;
+  save();
+  completeTutorialStep("training");
+  updateScreen();
+  announce(`${selectedDiscipline} geschafft: +15 Pferde-XP und +5 Hufpunkte ✦`);
+});
+
+document.querySelector("#breed-search").addEventListener("input", renderBreedGrid);
+document.querySelectorAll("[data-breed-filter]").forEach((button) => {
+  button.addEventListener("click", () => {
+    activeBreedFilter = button.dataset.breedFilter;
+    document.querySelectorAll("[data-breed-filter]").forEach((filter) => filter.classList.toggle("active", filter === button));
+    renderBreedGrid();
+  });
+});
+document.querySelector("#breed-grid").addEventListener("click", (event) => {
+  const card = event.target.closest("[data-breed]");
+  if (!card) return;
+  const breed = breeds.find((entry) => entry.id === card.dataset.breed);
+  if (breed?.discovered) announce(`${breed.name} ist schon in deinem Sammelalbum eingetragen.`);
+  else announce(`${breed?.name}: Entdecke diese Rasse bei deinen Ausritten und Streifzügen.`);
+});
+
 document.querySelectorAll("[data-care]").forEach((button) => {
   button.addEventListener("click", () => completeCare(button.dataset.care));
 });
 
-document.querySelector("#train-button").addEventListener("click", () => {
-  announce("Toffee hat heute schon genug erlebt – morgen klappt's noch besser.");
-});
+document.querySelector("#train-button").addEventListener("click", () => navigate("training"));
 
 document.querySelector("#ride-button").addEventListener("click", () => completeCare("Ausritt"));
 
@@ -159,6 +383,8 @@ document.querySelectorAll(".market-tab").forEach((tab) => {
     announce(tab.textContent.includes("Auktionen") ? "Die nächste Auktion startet bald." : "Hier findest du schöne Dinge für euren Hof.");
   });
 });
+
+renderBreedGrid();
 
 function showAuthError(message) {
   authError.textContent = message;
@@ -295,6 +521,7 @@ onAuthStateChanged(auth, (user) => {
   guestMode = false;
   const storageKey = `${STORAGE_KEY}:${user.uid}`;
   state = loadState(storageKey);
+  selectedDiscipline = state.training.discipline || "Dressur";
   authScreen.hidden = true;
   appShell.hidden = false;
   updateScreen();
@@ -312,12 +539,8 @@ onAuthStateChanged(auth, (user) => {
   unsubscribeGame = onSnapshot(gameRef, (snapshot) => {
     if (snapshot.exists()) {
       const { updatedAt, ...savedState } = snapshot.data();
-      state = {
-        ...defaultState,
-        ...savedState,
-        care: Array.isArray(savedState.care) ? savedState.care : [],
-        wishes: Array.isArray(savedState.wishes) ? savedState.wishes : []
-      };
+      state = normalizeState(savedState);
+      selectedDiscipline = state.training.discipline || "Dressur";
       localStorage.setItem(storageKey, JSON.stringify(state));
     } else {
       setDoc(gameRef, { ...state, updatedAt: serverTimestamp() }, { merge: true }).catch((error) => {

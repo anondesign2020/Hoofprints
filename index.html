@@ -10,6 +10,122 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <svg class="artwork-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="coatHaflinger" x1="0" y1="0" x2=".12" y2="1">
+          <stop stop-color="#f0bd7d" />
+          <stop offset=".35" stop-color="#c77c48" />
+          <stop offset=".72" stop-color="#985436" />
+          <stop offset="1" stop-color="#643b2c" />
+        </linearGradient>
+        <linearGradient id="coatBay" x1="0" y1="0" x2=".18" y2="1">
+          <stop stop-color="#9f5839" />
+          <stop offset=".35" stop-color="#743d2b" />
+          <stop offset=".72" stop-color="#4f3027" />
+          <stop offset="1" stop-color="#34251f" />
+        </linearGradient>
+        <linearGradient id="coatPony" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#c48b63" />
+          <stop offset=".55" stop-color="#8f5b41" />
+          <stop offset="1" stop-color="#563b31" />
+        </linearGradient>
+        <linearGradient id="maneFlaxen" x1="0" y1="0" x2=".8" y2="1">
+          <stop stop-color="#fff0bd" />
+          <stop offset=".4" stop-color="#e7bf7b" />
+          <stop offset="1" stop-color="#a56d3f" />
+        </linearGradient>
+        <linearGradient id="maneBlack" x1="0" y1="0" x2=".8" y2="1">
+          <stop stop-color="#49382f" />
+          <stop offset=".45" stop-color="#261f1e" />
+          <stop offset="1" stop-color="#120f12" />
+        </linearGradient>
+        <linearGradient id="coatPearl" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#fffef3" />
+          <stop offset=".45" stop-color="#dce4e5" />
+          <stop offset=".78" stop-color="#aab9c5" />
+          <stop offset="1" stop-color="#748696" />
+        </linearGradient>
+        <linearGradient id="manePearl" x1="0" y1="0" x2=".85" y2="1">
+          <stop stop-color="#fffefa" />
+          <stop offset=".42" stop-color="#dbe2f4" />
+          <stop offset=".72" stop-color="#b3a5d6" />
+          <stop offset="1" stop-color="#7b88ad" />
+        </linearGradient>
+        <linearGradient id="wingFeathers" x1="0" y1="0" x2=".9" y2="1">
+          <stop stop-color="#fffefa" />
+          <stop offset=".48" stop-color="#e1edee" />
+          <stop offset="1" stop-color="#9cb5c9" />
+        </linearGradient>
+        <linearGradient id="hornGold" x1="0" y1="0" x2="1" y2=".3">
+          <stop stop-color="#fff1bc" />
+          <stop offset=".46" stop-color="#d4ae68" />
+          <stop offset="1" stop-color="#8e6847" />
+        </linearGradient>
+        <symbol id="horse-base" viewBox="0 0 520 330">
+          <ellipse cx="246" cy="296" rx="131" ry="12" fill="#45523b" opacity=".16" />
+          <g stroke="#51372d" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4">
+            <path d="M354 157c22 8 35 25 31 45-3 19-17 36-35 48 7-20 8-34 7-48-1-16-9-27-20-35Z" fill="var(--mane)" />
+            <path d="M347 184c9 16 11 33 5 51l-7 31c-3 12 0 22 7 31l-24 3c-8-7-8-17-4-31l5-34c-6-20-7-38 0-53Z" fill="#78503b" />
+            <path d="M327 259c-2 8-2 13-1 18 2 8 7 14 13 20l-24 3c-8-7-8-16-3-27l3-14Z" fill="#ece0cc" opacity=".88" stroke="none" />
+            <path d="M315 290c-5 6-11 9-18 11-4 3-2 8 4 9l28-1c7-3 7-9 3-17Z" fill="#40312b" />
+            <path d="M322 185c-3 15-1 31 5 45 7 16 6 29 1 43-4 12-3 20 4 28l-23 4c-9-8-9-18-4-31l7-32c-8-20-10-39-3-56Z" fill="var(--coat)" />
+            <path d="M306 264c-3 8-4 14-1 20 2 6 7 11 13 16l-24 3c-8-6-8-15-3-26l4-14Z" fill="#f3e5cf" opacity=".86" stroke="none" />
+            <path d="M294 291c-5 6-10 9-17 11-4 3-2 8 4 9l28-1c7-3 7-9 3-17Z" fill="#40312b" />
+            <path d="M176 179c-6 17-6 34-1 51 5 18 2 32-4 47-5 12-4 21 3 30l-24 3c-8-8-8-18-3-31l9-32c-6-21-5-41 3-58Z" fill="#78503b" />
+            <path d="M156 264c-3 9-4 15-1 21 2 7 7 13 13 18l-24 3c-8-7-8-16-3-27l5-15Z" fill="#ece0cc" opacity=".88" stroke="none" />
+            <path d="M145 291c-5 6-10 9-17 11-4 3-2 8 4 9l28-1c7-3 7-9 3-17Z" fill="#40312b" />
+            <path d="M184 179c5 17 7 34 3 51-4 18-2 32 4 47 5 12 4 21-3 30l24 3c8-8 8-18 3-31l-9-32c6-21 5-41-3-58Z" fill="var(--coat)" />
+            <path d="M205 264c3 9 4 15 1 21-2 7-7 13-13 18l24 3c8-7 8-16 3-27l-5-15Z" fill="#f3e5cf" opacity=".86" stroke="none" />
+            <path d="M216 291c5 6 10 9 17 11 4 3 2 8-4 9l-28-1c-7-3-7-9-3-17Z" fill="#40312b" />
+            <path d="M336 125c21 6 39 22 46 42 7 19-1 36-18 46-17 10-34 8-52 2-26-9-48-10-72-6-30 6-66 15-97 8-29-6-48-24-48-47 0-22 16-37 40-44 36-10 78-3 118-4 29-1 57-5 83 3Z" fill="var(--coat)" />
+            <path d="M215 179c-19-17-32-37-36-61-4-25-10-50-26-65-13-12-30-13-41-3-13 12-12 30-10 47 3 19-5 34-15 48-10 15-11 29-1 41 13 16 37 24 61 23 25-2 47-17 68-30Z" fill="var(--coat)" />
+            <path d="M155 48c-4-17-2-29 5-38 9 8 15 21 15 37m-9 1c7-16 17-23 27-22 3 11-1 23-10 33" fill="var(--mane)" />
+            <path d="M178 47c-12-12-29-15-43-8-13 7-18 21-19 35-1 12-8 22-18 30L80 116c-7 5-5 12 3 15l21 2c11-4 17-14 23-25 13 4 27-3 39-12l19-24Z" fill="var(--coat)" />
+            <path d="M177 66c-8 18-7 37-1 55 6 18 17 34 33 47-17-3-29-12-37-25 1 13 7 24 17 33-18-5-30-17-35-34-6-22-4-45 5-67Z" fill="var(--mane)" stroke="none" />
+            <path d="M147 56c-3-10-2-17 1-22 6 5 10 12 11 20m7-1c5-9 11-13 17-13 1 6-2 12-7 17" fill="none" stroke="#674534" stroke-width="2" />
+            <path d="M163 55c3 15 2 28-3 39-4 8-10 7-13 0l-4-20 8-18Z" fill="#fff0d6" stroke="none" />
+            <path d="M116 132c18 11 37 15 56 13m26-54c3 18 10 32 22 45m92-25c17 10 28 25 30 43m-176 30c12 6 24 8 37 7" fill="none" stroke="#f8d7a6" stroke-width="3" opacity=".42" />
+            <path d="M217 131c-18 10-29 27-33 48m-42-34c-5 15-3 28 6 41m134-53c-7 17-6 32 4 45m-117-61c21-6 45-7 67-3" fill="none" stroke="#593729" stroke-width="2" opacity=".35" />
+            <path d="M91 117c6 2 13 2 20-1m-14 8c5 2 10 2 14 0m-9-20c4-3 8-4 12-3" fill="none" stroke="#65473a" stroke-width="2" />
+            <ellipse cx="141" cy="70" rx="5" ry="3.5" fill="#2f211e" stroke="none" />
+            <circle cx="142" cy="69" r="1" fill="#fff8e9" stroke="none" />
+            <path d="M85 124c3 1 6 1 9 0" fill="none" stroke="#2f211e" stroke-width="2.4" />
+            <path d="M321 276c4 3 9 3 13 0m-190-1c5 3 11 3 16 0" fill="none" stroke="#2b2522" stroke-width="1.6" />
+          </g>
+        </symbol>
+        <symbol id="horse-haflinger" viewBox="0 0 520 330">
+          <use href="#horse-base" style="--coat:url(#coatHaflinger);--mane:url(#maneFlaxen)" />
+        </symbol>
+        <symbol id="horse-arabian" viewBox="0 0 520 330">
+          <use href="#horse-base" style="--coat:url(#coatBay);--mane:url(#maneBlack)" />
+        </symbol>
+        <symbol id="horse-pony" viewBox="0 0 520 330">
+          <use href="#horse-base" style="--coat:url(#coatPony);--mane:url(#maneBlack)" />
+        </symbol>
+        <symbol id="horse-pegasus" viewBox="0 0 520 330">
+          <path d="M227 153c-14-32-7-64 19-91 28-29 73-43 133-40-29 15-55 33-78 54 35-14 75-15 119-4-36 11-66 27-92 47 33-8 69-2 106 17-40-2-76 9-107 29-30 20-57 32-85 31Z" fill="url(#wingFeathers)" stroke="#819bb1" stroke-width="2" />
+          <g fill="none" stroke="#91a9bd" stroke-linecap="round" stroke-width="3" opacity=".9">
+            <path d="M236 151c21-39 53-75 114-119-43 46-68 81-90 126" />
+            <path d="M247 157c32-34 69-62 128-89-48 32-79 62-109 100" />
+            <path d="M262 165c38-25 78-42 130-47-48 14-84 34-119 63" />
+            <path d="M279 169c32-13 61-19 95-13-34 4-62 14-88 30" />
+          </g>
+          <use href="#horse-base" style="--coat:url(#coatPearl);--mane:url(#manePearl)" />
+          <path d="M111 81c-15-3-24 2-30 13m27-17c-9-10-10-18-7-26 8 5 12 11 14 19" fill="none" stroke="#d7e5ef" stroke-width="3" stroke-linecap="round" />
+        </symbol>
+        <symbol id="horse-unicorn" viewBox="0 0 520 330">
+          <path d="m140 59-42-39 21 49Z" fill="url(#hornGold)" stroke="#92714a" stroke-width="2" />
+          <path d="m110 34 19 13m-10-21 17 14m-12-3 15 12" fill="none" stroke="#fff1bd" stroke-width="2" />
+          <path d="M154 45c-5-16-2-27 4-35 9 9 13 20 13 34" fill="url(#manePearl)" stroke="#8e88aa" stroke-width="1.4" />
+          <path d="M188 49c-2-11 1-19 7-24 5 7 7 14 5 22" fill="url(#manePearl)" stroke="#8e88aa" stroke-width="1.4" />
+          <use href="#horse-base" style="--coat:url(#coatPearl);--mane:url(#manePearl)" />
+          <path d="M184 58c-14-12-27-12-39-5m13 14c-9-2-16 1-21 8m28 11c-8 8-10 16-7 24" fill="none" stroke="#c6a9dc" stroke-width="3" stroke-linecap="round" opacity=".9" />
+          <circle cx="201" cy="108" r="2" fill="#e2bb72" />
+          <circle cx="217" cy="119" r="1.5" fill="#d0a6d9" />
+          <circle cx="193" cy="133" r="1.5" fill="#e2bb72" />
+        </symbol>
+      </defs>
+    </svg>
     <section class="auth-screen" id="auth-screen" aria-labelledby="auth-title">
       <div class="auth-card">
         <a class="brand auth-brand" href="#" aria-label="Hoofprints"><span class="brand-mark">h</span><span>hoofprints<span class="brand-period">.</span></span></a>
@@ -50,7 +166,8 @@
         <a class="brand" href="#" aria-label="Hoofprints Startseite"><span class="brand-mark">h</span><span>hoofprints<span class="brand-period">.</span></span></a>
         <div class="topbar-right">
           <div class="currency"><span class="coin">✦</span><span id="coins">1.280</span></div>
-          <button class="avatar-button" id="signout-button" aria-label="Abmelden" title="Abmelden">M</button>
+          <div class="points-currency"><span>✧</span><strong id="points">0</strong><small>XP</small></div>
+          <button class="avatar-button" id="player-customize-button" aria-label="Reiter gestalten" title="Reiter gestalten">M</button>
         </div>
       </header>
 
@@ -60,34 +177,25 @@
           <button class="icon-button notification-button" aria-label="Benachrichtigungen"><span>♧</span><i></i></button>
         </div>
 
+        <article class="tutorial-card" id="tutorial-card">
+          <div class="tutorial-heading"><span class="tutorial-star">✦</span><div><p class="eyebrow">DEINE ERSTEN HUFABDRÜCKE</p><strong id="tutorial-title">Willkommen auf deinem Hof</strong></div><span class="tutorial-points" id="tutorial-reward">+20 Pkt.</span></div>
+          <p class="tutorial-description" id="tutorial-description"></p>
+          <div class="tutorial-progress"><span id="tutorial-progress-bar"></span></div>
+          <div class="tutorial-footer"><small id="tutorial-count"></small><button type="button" class="tutorial-next" id="tutorial-next">Weiter <span>→</span></button></div>
+          <div class="tutorial-checklist" id="tutorial-checklist"></div>
+        </article>
+
         <article class="horse-card">
           <div class="horse-card-head"><span class="pill"><span class="online-dot"></span> DEIN PFERD</span><button class="more-button" aria-label="Mehr Optionen">···</button></div>
           <div class="horse-art" aria-label="Illustration von einem braunen Pferd auf einer grünen Weide" role="img">
             <div class="sun-disc"></div><span class="cloud cloud-one"></span><span class="cloud cloud-two"></span>
             <span class="hill hill-back"></span><span class="hill hill-front"></span><span class="flower flower-one">✿</span><span class="flower flower-two">✿</span>
-            <svg class="horse-illustration" viewBox="0 0 360 245" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <ellipse cx="176" cy="225" rx="96" ry="12" fill="#637B49" opacity=".18"/>
-              <path d="M91 102c-12-9-24-20-26-35 15 10 27 19 36 29" fill="#6B392C"/>
-              <path d="M107 108c-9 23-10 45-6 69l7 35c1 6 8 9 13 5 3-2 4-5 3-9l-3-31 13-38 27 4 14 67c1 6 7 9 12 6 4-2 5-6 4-10l-7-72 26-9 20 31 1 43c0 6 5 10 11 8 4-1 6-5 6-9l2-48-19-45 12-15 18-3-4-17-35-9-29-8-47 4-36 18Z" fill="#9C5C40"/>
-              <path d="m223 99 30-28 9-30c1-5 8-7 12-3l11 11 20 6c5 2 7 8 3 12l-13 12-4 22-24 13-21-9-23 13Z" fill="#9C5C40"/>
-              <path d="m257 45 4-21c1-5 7-7 10-3l11 14-2 15" fill="#9C5C40"/>
-              <path d="m275 48 10-20c2-4 8-4 11 0l6 17-11 13" fill="#9C5C40"/>
-              <path d="M258 39c7-5 14-4 20 2l-5 11-14-2" fill="#52342D"/>
-              <path d="M286 46c6-3 11-1 15 3l-9 8-9-2" fill="#52342D"/>
-              <path d="M264 57c5-5 11-7 18-6l-7 9-10 2" fill="#F2DFB9"/>
-              <path d="M302 71c15 7 21 18 18 30-5-7-10-11-18-14" stroke="#57342B" stroke-width="8" stroke-linecap="round"/>
-              <path d="M122 106c7 12 17 20 30 25 14 5 28 1 36-8l-8-21-39-5-19 9Z" fill="#F2DFB9"/>
-              <path d="M111 169c8 2 15 2 22-1m31 1c8 2 15 1 22-2m33-13c7 0 12-2 17-5m-139-40 11 5" stroke="#663B2F" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="286" cy="61" r="2.5" fill="#352720"/>
-              <path d="M276 74c4 2 8 2 12 0" stroke="#613E35" stroke-width="2" stroke-linecap="round"/>
-              <path d="M91 103c-8 8-11 20-7 31" stroke="#56352C" stroke-width="4" stroke-linecap="round"/>
-              <path d="m110 209-1 6m39-11 2 8m44-2 1 7m31-30 3 7" stroke="#49312A" stroke-width="4" stroke-linecap="round"/>
-            </svg>
+            <svg class="horse-illustration" viewBox="0 0 520 330" aria-hidden="true"><use href="#horse-haflinger" /></svg>
             <div class="horse-name"><span class="horse-name-script" id="horse-name-art">Toffee</span><span>Dein sanfter Wirbelwind</span></div>
           </div>
           <div class="horse-card-foot">
             <div class="mood-wrap"><span class="mood-face" id="mood-face">☺</span><div><span class="micro-label">STIMMUNG</span><strong id="mood-text">Entspannt</strong></div></div>
-            <div class="bond-wrap">            <div class="bond-caption"><span class="micro-label">EURE BINDUNG</span><strong id="bond-value">68%</strong></div><div class="progress-track"><span id="bond-progress" style="width:68%"></span></div></div>
+            <div class="bond-wrap"><div class="bond-caption"><span class="micro-label">EURE BINDUNG</span><strong id="bond-value">68%</strong></div><div class="progress-track"><span id="bond-progress" style="width:68%"></span></div></div>
           </div>
         </article>
 
@@ -108,7 +216,7 @@
 
       <section class="view" id="view-horses" aria-labelledby="horses-title">
         <p class="eyebrow">DEINE PFERDEFAMILIE</p><h1 class="page-title" id="horses-title">Zusammen <span>wachsen.</span></h1>
-        <div class="profile-cover"><div class="profile-art-mini">✧</div><div><span class="pill">STUTE · 6 JAHRE</span><h2 id="profile-horse-name">Toffee</h2><p>Haflinger · Fuchs mit hellem Behang</p></div></div>
+        <div class="profile-cover"><svg class="profile-horse-art" viewBox="0 0 520 330" aria-hidden="true"><use href="#horse-haflinger" /></svg><div><span class="pill">STUTE · 6 JAHRE</span><h2 id="profile-horse-name">Toffee</h2><p>Haflinger · Fuchs mit hellem Behang</p></div></div>
         <div class="stat-card"><div class="section-title compact"><h2>Das macht sie aus</h2><span class="tiny-caption">LEVEL 8</span></div>
           <div class="stat-row"><span>Tempo</span><div class="stat-track"><i style="width:72%"></i></div><b>72</b></div>
           <div class="stat-row"><span>Ausdauer</span><div class="stat-track"><i style="width:84%"></i></div><b>84</b></div>
@@ -119,7 +227,98 @@
         <div class="section-title"><div><p class="eyebrow">KLEINE UND GROSSE MOMENTE</p><h2>Ihre Geschichte</h2></div></div>
         <div class="achievement-row"><span class="achievement-medal">✿</span><div><strong>Erstes gemeinsames Turnier</strong><span>Wiesenblumen-Cup · 2. Platz</span></div><span class="achievement-date">VOR 2 TAGEN</span></div>
         <div class="achievement-row"><span class="achievement-medal gold">✦</span><div><strong>Ein Herz und eine Seele</strong><span>Bindung auf 60% gesteigert</span></div><span class="achievement-date">VOR 5 TAGEN</span></div>
+        <div class="section-title"><div><p class="eyebrow">SELTENE BEGEGNUNGEN</p><h2>Magie, die man sich verdient</h2></div></div>
+        <div class="mythic-grid">
+          <article class="mythic-card unicorn-card"><svg viewBox="0 0 520 330" aria-hidden="true"><use href="#horse-unicorn" /></svg><span class="mythic-tag">VERTRAUENSQUEST</span><strong>Wald aus Sternen</strong><small>Verdiene dir das Vertrauen des Einhorns.</small></article>
+          <article class="mythic-card pegasus-card"><svg viewBox="0 0 520 330" aria-hidden="true"><use href="#horse-pegasus" /></svg><span class="mythic-tag">ENTDECKUNGSQUEST</span><strong>Spuren im Wind</strong><small>Finde den geheimnisvollen Pegasus.</small></article>
+        </div>
+        <button class="secondary-button wide" data-nav="breeds">Rassenbuch · 1 von 58 <span>→</span></button>
         <button class="primary-button wide" id="train-button">Mit Toffee trainieren <span>→</span></button>
+      </section>
+
+      <section class="view" id="view-training" aria-labelledby="training-title">
+        <button class="back-link" type="button" data-nav="horses">← Zurück zu Toffee</button>
+        <p class="eyebrow">LERNEN IN EUREM TEMPO</p>
+        <h1 class="page-title" id="training-title">Gemeinsam <span>stärker.</span></h1>
+        <article class="training-hero">
+          <svg viewBox="0 0 520 330" aria-hidden="true"><use href="#horse-haflinger" /></svg>
+          <div><span class="pill">LEVEL 8 · HAFLINGER</span><h2>Toffee</h2><p>Kurze Einheiten, viel Lob und genug Pausen.</p></div>
+        </article>
+        <div class="section-title"><div><p class="eyebrow">WÄHLE EUREN WEG</p><h2>Was möchtet ihr üben?</h2></div></div>
+        <div class="discipline-grid">
+          <button type="button" class="discipline active" data-discipline="Dressur"><span>♧</span><strong>Dressur</strong></button>
+          <button type="button" class="discipline" data-discipline="Springen"><span>⌁</span><strong>Springen</strong></button>
+          <button type="button" class="discipline" data-discipline="Rennen"><span>↗</span><strong>Rennen</strong></button>
+          <button type="button" class="discipline" data-discipline="Western"><span>◇</span><strong>Western</strong></button>
+          <button type="button" class="discipline" data-discipline="Gelände"><span>✿</span><strong>Gelände</strong></button>
+        </div>
+        <div class="training-progress-card"><div><span>TOFFEES LERNFREUDE</span><strong id="training-xp">0 XP</strong></div><div class="progress-track"><span id="training-progress"></span></div><small id="training-message">Ein kleiner Schritt zählt schon.</small></div>
+        <button type="button" class="primary-button wide" id="start-training">Sanftes Training starten <span>→</span></button>
+        <p class="rest-note" id="rest-note">☼ Ruhetage gehören zum Training – heute reicht eine kurze Einheit.</p>
+      </section>
+
+      <section class="view" id="view-rider" aria-labelledby="rider-title">
+        <button class="back-link" type="button" data-nav="home">← Zurück zum Hof</button>
+        <p class="eyebrow">DEIN LOOK, DEIN GEFÜHL</p>
+        <h1 class="page-title" id="rider-title">Gestalte deinen <span>Reiter.</span></h1>
+        <div class="rider-preview-card">
+          <div class="rider-preview-glow"></div>
+          <svg class="rider-portrait" id="rider-portrait" viewBox="0 0 180 190" role="img" aria-label="Vorschau deines Reiters">
+            <path d="M25 181c3-39 24-59 65-59s62 20 65 59Z" fill="var(--outfit)"/>
+            <path d="M64 119c4-17 1-28-4-37h60c-6 10-8 22-4 37l-26 20Z" fill="var(--skin)"/>
+            <path class="hair-back hair-long" d="M49 66c-5-34 12-55 42-55 33 0 48 22 42 57l-4 47-17 17-3-47H68l-3 49-18-17Z" fill="var(--hair)"/>
+            <path class="hair-back hair-braid" d="M121 60c16 20 13 53 24 74 5 10 2 22-5 25-8 2-12-7-10-15-10-10-17-24-17-41Z" fill="var(--hair)"/>
+            <ellipse cx="90" cy="68" rx="35" ry="43" fill="var(--skin)"/>
+            <path class="hair-fringe" d="M55 65c-3-34 12-53 37-53 27 0 42 20 35 48-10-3-18-11-23-21-9 13-27 20-49 20Z" fill="var(--hair)"/>
+            <path class="hair-short" d="M54 68c-6-34 11-56 38-56 28 0 43 23 35 53-5-6-9-13-11-21-12 13-31 20-58 24Z" fill="var(--hair)"/>
+            <path d="M73 72h1m31 0h1" stroke="#382a25" stroke-width="4" stroke-linecap="round"/>
+            <path d="M81 91c6 4 12 4 18 0" fill="none" stroke="#995f50" stroke-width="2" stroke-linecap="round"/>
+            <path d="M69 121c13 10 29 10 42 0l11 11-32 31-31-31Z" fill="#f3e7d4" opacity=".8"/>
+            <path d="m90 139 10 9-10 18-10-18Z" fill="#d2a951"/>
+          </svg>
+          <div class="rider-preview-copy"><span class="eyebrow">DEIN AVATAR</span><strong id="rider-preview-name">Mila</strong><small>Hofreiterin · Wiesenwinkel</small></div>
+        </div>
+        <div class="customize-group"><div class="customize-label"><strong>Hautton</strong><span>Wähle deinen Hautton</span></div><div class="swatch-row" id="skin-swatches">
+          <button type="button" class="swatch selected" data-rider-field="skin" data-value="#f0c9a7" style="--swatch:#f0c9a7" aria-label="Heller Hautton"></button>
+          <button type="button" class="swatch" data-rider-field="skin" data-value="#d9a47e" style="--swatch:#d9a47e" aria-label="Mittlerer Hautton"></button>
+          <button type="button" class="swatch" data-rider-field="skin" data-value="#a96f51" style="--swatch:#a96f51" aria-label="Warmer Hautton"></button>
+          <button type="button" class="swatch" data-rider-field="skin" data-value="#714733" style="--swatch:#714733" aria-label="Dunkler Hautton"></button>
+        </div></div>
+        <div class="customize-group"><div class="customize-label"><strong>Haarfarbe</strong><span>Deine natürliche Farbe</span></div><div class="swatch-row">
+          <button type="button" class="swatch selected" data-rider-field="hair" data-value="#55382b" style="--swatch:#55382b" aria-label="Braune Haare"></button>
+          <button type="button" class="swatch" data-rider-field="hair" data-value="#292323" style="--swatch:#292323" aria-label="Schwarze Haare"></button>
+          <button type="button" class="swatch" data-rider-field="hair" data-value="#c7904d" style="--swatch:#c7904d" aria-label="Blonde Haare"></button>
+          <button type="button" class="swatch" data-rider-field="hair" data-value="#a75b4b" style="--swatch:#a75b4b" aria-label="Rote Haare"></button>
+        </div></div>
+        <div class="customize-group"><div class="customize-label"><strong>Reitjacke</strong><span>Farbe für deinen Hofstil</span></div><div class="swatch-row">
+          <button type="button" class="swatch selected" data-rider-field="outfit" data-value="#657b61" style="--swatch:#657b61" aria-label="Salbeigrüne Jacke"></button>
+          <button type="button" class="swatch" data-rider-field="outfit" data-value="#526477" style="--swatch:#526477" aria-label="Blaue Jacke"></button>
+          <button type="button" class="swatch" data-rider-field="outfit" data-value="#9a6659" style="--swatch:#9a6659" aria-label="Terrakottafarbene Jacke"></button>
+          <button type="button" class="swatch" data-rider-field="outfit" data-value="#796a8a" style="--swatch:#796a8a" aria-label="Fliederfarbene Jacke"></button>
+        </div></div>
+        <div class="customize-group"><div class="customize-label"><strong>Frisur</strong><span>Wie möchtest du reiten?</span></div><div class="hair-style-row">
+          <button type="button" class="hair-style selected" data-hair-style="short">Kurz</button>
+          <button type="button" class="hair-style" data-hair-style="long">Offen</button>
+          <button type="button" class="hair-style" data-hair-style="braid">Geflochten</button>
+        </div></div>
+        <button type="button" class="primary-button wide" id="save-rider">So sieht's nach mir aus <span>✓</span></button>
+        <button type="button" class="guest-button signout-link" id="signout-button">Abmelden</button>
+      </section>
+
+      <section class="view" id="view-breeds" aria-labelledby="breeds-title">
+        <button class="back-link" type="button" data-nav="horses">← Zurück zu deinen Pferden</button>
+        <p class="eyebrow">DEIN SAMMELALBUM</p>
+        <h1 class="page-title" id="breeds-title">Das große <span>Rassenbuch.</span></h1>
+        <div class="breed-summary"><span class="breed-summary-icon">✿</span><div><strong id="breed-count">1 von 58 Rassen</strong><small>Jede Rasse wartet darauf, von dir entdeckt zu werden.</small></div></div>
+        <label class="breed-search"><span>⌕</span><input id="breed-search" type="search" placeholder="Rasse oder Herkunft suchen" /></label>
+        <div class="breed-filters" aria-label="Rassen filtern">
+          <button type="button" class="breed-filter active" data-breed-filter="Alle">Alle</button>
+          <button type="button" class="breed-filter" data-breed-filter="Warmblut">Warmblut</button>
+          <button type="button" class="breed-filter" data-breed-filter="Kaltblut">Kaltblut</button>
+          <button type="button" class="breed-filter" data-breed-filter="Pony">Ponys</button>
+          <button type="button" class="breed-filter" data-breed-filter="Weitere">Weitere</button>
+        </div>
+        <div class="breed-grid" id="breed-grid"></div>
       </section>
 
       <section class="view" id="view-farm" aria-labelledby="farm-title">
@@ -156,10 +355,10 @@
         <div class="market-search"><span>⌕</span><span>Pferde, Futter &amp; Zubehör suchen</span><span class="filter-icon">☷</span></div>
         <div class="section-title"><div><p class="eyebrow">MIT LIEBE AUSGESUCHT</p><h2>Das könnte euch gefallen</h2></div><button class="see-all">Alle <span>→</span></button></div>
         <div class="market-grid">
-          <article class="market-card"><div class="item-art item-horse">✧</div><button class="wishlist" aria-label="Zur Wunschliste hinzufügen">♡</button><div class="item-info"><span class="item-category">PFERD · STUTE</span><strong>Rosalie</strong><span>Araber · 4 Jahre</span><div class="item-price"><span>♥ 93</span><b>840 <small>✦</small></b></div></div></article>
+          <article class="market-card"><div class="item-art item-horse"><svg viewBox="0 0 520 330" aria-hidden="true"><use href="#horse-arabian" /></svg></div><button class="wishlist" aria-label="Zur Wunschliste hinzufügen">♡</button><div class="item-info"><span class="item-category">PFERD · STUTE</span><strong>Rosalie</strong><span>Araber · 4 Jahre</span><div class="item-price"><span>♥ 93</span><b>840 <small>✦</small></b></div></div></article>
           <article class="market-card"><div class="item-art item-hay">♧</div><button class="wishlist" aria-label="Zur Wunschliste hinzufügen">♡</button><div class="item-info"><span class="item-category">FUTTER · BUNDLE</span><strong>Wiesenheu</strong><span>Ein ganzer Monatsvorrat</span><div class="item-price"><span>✿ beliebt</span><b>120 <small>✦</small></b></div></div></article>
           <article class="market-card"><div class="item-art item-saddle">◡</div><button class="wishlist" aria-label="Zur Wunschliste hinzufügen">♡</button><div class="item-info"><span class="item-category">ZUBEHÖR · SATTEL</span><strong>Abendrot-Sattel</strong><span>Ein Hauch von Kupfer</span><div class="item-price"><span>✧ selten</span><b>360 <small>✦</small></b></div></div></article>
-          <article class="market-card"><div class="item-art item-pony">✦</div><button class="wishlist" aria-label="Zur Wunschliste hinzufügen">♡</button><div class="item-info"><span class="item-category">PFERD · WALLACH</span><strong>Keks</strong><span>Shetlandpony · 5 Jahre</span><div class="item-price"><span>♥ 98</span><b>620 <small>✦</small></b></div></div></article>
+          <article class="market-card"><div class="item-art item-pony"><svg viewBox="0 0 520 330" aria-hidden="true"><use href="#horse-pony" /></svg></div><button class="wishlist" aria-label="Zur Wunschliste hinzufügen">♡</button><div class="item-info"><span class="item-category">PFERD · WALLACH</span><strong>Keks</strong><span>Shetlandpony · 5 Jahre</span><div class="item-price"><span>♥ 98</span><b>620 <small>✦</small></b></div></div></article>
         </div>
         <div class="market-promise"><span>♡</span><div><strong>Fair bleibt fair.</strong><p>Bei uns gewinnt das Herz – nicht der Geldbeutel. Echte Vorteile lassen sich nicht kaufen.</p></div></div>
       </section>
